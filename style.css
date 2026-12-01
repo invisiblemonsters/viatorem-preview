@@ -9,9 +9,10 @@
   --glass: rgba(20, 26, 52, 0.55);
   --glass-fallback: rgba(20, 26, 52, 0.92);
   --border: rgba(244, 238, 226, 0.4);
-  --font-display: "Cormorant Garamond", "Georgia", "Times New Roman", serif;
-  --font-body: "Newsreader", "Georgia", "Times New Roman", serif;
-  --font-ui: "Libre Franklin", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-poster: "Libre Caslon Display", "Libre Caslon Text", Palatino, "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+  --font-display: "Libre Caslon Text", Palatino, "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+  --font-body: "Libre Caslon Text", Palatino, "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+  --font-ui: "Jost", Futura, "Century Gothic", "Gill Sans", "Gill Sans MT", sans-serif;
   --window-max: 640px;
   --page-margin: 80px;
   --page-margin-left: 52px;
@@ -35,10 +36,9 @@ body {
   min-height: 100vh;
   color: var(--text);
   font-family: var(--font-body);
-  font-optical-sizing: auto;
   font-size: 1.125rem;
   font-weight: 400;
-  line-height: 1.6;
+  line-height: 1.62;
   background: #1a1630;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -156,8 +156,8 @@ input:focus-visible {
   font-family: var(--font-ui);
   font-size: 0.625rem;
   font-weight: 500;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-transform: none;
   color: var(--text);
 }
 
@@ -179,8 +179,8 @@ input:focus-visible {
   font-family: var(--font-ui);
   font-size: 0.6875rem;
   font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-transform: none;
   color: var(--text);
   text-decoration: none;
   padding: 0.2rem 0;
@@ -217,8 +217,8 @@ main {
   font-family: var(--font-ui);
   font-size: 0.6875rem;
   font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-transform: none;
   color: var(--accent);
   line-height: 1.45;
   max-width: 100%;
@@ -226,11 +226,11 @@ main {
 
 .hero h1 {
   margin: 0 0 1.5rem;
-  font-family: var(--font-display);
+  font-family: var(--font-poster);
   font-weight: 400;
   font-size: clamp(2.6rem, 6vw, 4.4rem);
-  line-height: 0.96;
-  letter-spacing: -0.02em;
+  line-height: 1.06;
+  letter-spacing: 0.01em;
   color: var(--text);
 }
 
@@ -245,9 +245,9 @@ main {
   display: inline-block;
   text-transform: none;
   letter-spacing: 0;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-ui);
   font-weight: 400;
-  font-size: 1.35em;
+  font-size: 1.2em;
   line-height: 1;
   padding-left: 0.15em;
   vertical-align: -0.05em;
@@ -267,8 +267,8 @@ button.text-link {
   font-family: var(--font-ui);
   font-size: 0.6875rem;
   font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-transform: none;
   color: var(--accent);
   text-decoration: none;
   border-bottom: 1px solid var(--accent);
@@ -327,8 +327,8 @@ button.text-link {
   font-family: var(--font-ui);
   font-size: 0.625rem;
   font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-transform: none;
   color: var(--accent);
 }
 
@@ -337,9 +337,9 @@ button.text-link {
   margin: 0.35rem 0 0;
   font-family: var(--font-display);
   font-size: clamp(1.55rem, 2.6vw, 2.15rem);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.1;
-  letter-spacing: -0.02em;
+  letter-spacing: 0.01em;
   color: var(--text);
 }
 
@@ -349,8 +349,8 @@ button.text-link {
   font-family: var(--font-ui);
   font-size: 0.625rem;
   font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-transform: none;
   color: var(--text-muted);
 }
 
@@ -365,9 +365,9 @@ button.text-link {
   margin: 0 0 1.15rem;
   font-family: var(--font-display);
   font-size: clamp(1.7rem, 3vw, 2.2rem);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.15;
-  letter-spacing: -0.01em;
+  letter-spacing: 0.01em;
   color: var(--text);
 }
 
@@ -405,7 +405,7 @@ button.text-link {
 .slider-head span {
   font-family: var(--font-display);
   font-size: 1.45rem;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1;
   color: var(--text);
   white-space: nowrap;
@@ -454,7 +454,7 @@ input[type="range"]::-moz-range-track {
   font-family: var(--font-ui);
   font-size: 0.625rem;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
+  text-transform: none;
   color: var(--text-muted);
 }
 
@@ -471,9 +471,9 @@ input[type="range"]::-moz-range-track {
   margin: 0.3rem 0 0.2rem;
   font-family: var(--font-display);
   font-size: clamp(2rem, 4vw, 2.6rem);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1;
-  letter-spacing: -0.02em;
+  letter-spacing: 0.01em;
   color: var(--text);
 }
 
@@ -515,9 +515,9 @@ input[type="range"]::-moz-range-track {
   margin: 0 0 0.7rem;
   font-family: var(--font-display);
   font-size: clamp(1.45rem, 2.1vw, 1.85rem);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.15;
-  letter-spacing: -0.01em;
+  letter-spacing: 0.01em;
   color: var(--text);
 }
 
@@ -539,8 +539,8 @@ input[type="range"]::-moz-range-track {
   font-family: var(--font-ui) !important;
   font-size: 0.625rem !important;
   font-weight: 500 !important;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-transform: none;
   color: var(--text) !important;
 }
 
@@ -611,7 +611,7 @@ input[type="range"]::-moz-range-track {
 .trigger-name {
   font-family: var(--font-display);
   font-size: 1.35rem;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.2;
 }
 
@@ -619,8 +619,8 @@ input[type="range"]::-moz-range-track {
   font-family: var(--font-ui);
   font-size: 0.625rem;
   font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-transform: none;
   color: var(--text-muted);
 }
 
@@ -666,9 +666,9 @@ input[type="range"]::-moz-range-track {
   margin: 0 0 0.35rem;
   font-family: var(--font-display);
   font-size: 0.95rem;
-  font-weight: 500;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: none;
 }
 
 .footer-role {
@@ -731,8 +731,8 @@ input[type="range"]::-moz-range-track {
   display: block;
   font-family: var(--font-ui);
   font-size: 0.625rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-transform: none;
   color: var(--text-muted);
   margin-bottom: 0.1rem;
 }
@@ -753,7 +753,7 @@ input[type="range"]::-moz-range-track {
   font-size: 0.6875rem;
   font-weight: 400;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
+  text-transform: none;
   color: var(--text-muted);
 }
 
@@ -792,7 +792,7 @@ input[type="range"]::-moz-range-track {
 
 .demo h2 {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 600;
   font-size: 1.9rem;
   line-height: 1.12;
   margin: 0.4rem 0 0.9rem;
@@ -809,8 +809,8 @@ input[type="range"]::-moz-range-track {
   display: block;
   font-family: var(--font-ui);
   font-size: 0.6875rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-transform: none;
   color: var(--accent);
   margin: 1rem 0 0.4rem;
 }
@@ -849,7 +849,7 @@ input[type="range"]::-moz-range-track {
   font-family: var(--font-ui);
   font-size: 0.6875rem;
   letter-spacing: 0.1em;
-  text-transform: uppercase;
+  text-transform: none;
   color: #1C2340;
   background: var(--accent);
   border: 0;
