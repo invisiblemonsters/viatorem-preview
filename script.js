@@ -15,25 +15,25 @@ var CONTACT_EMAIL = "";
     "Get a custom teardown of your current AI search visibility and a 6-month agentic pipeline roadmap.";
 
   /* Built only from copy already on the live page. SERVICE_DETAILS was referenced
-     in the live script but never defined, so the live drawer never updated. */
+     in the live script but never defined, so the drawer never updated. */
   var SERVICE_DETAILS = [
     {
-      tag: "ACTIVE TELEMETRY // MODULE 01",
+      tag: "Module 01 — GEO",
       title: "Generative Engine Optimization (GEO)",
       desc: "Includes LLM prompt share-of-voice tracking, schema knowledge-graph injection, and high-authority digital PR placements tuned for AI retrieval models."
     },
     {
-      tag: "MODULE 02 // CRO",
+      tag: "Module 02 — CRO",
       title: "Agentic Conversion Architecture",
       desc: "Dynamic landing environments that adapt messaging, interactive ROI calculators, and social proof in real time based on visitor intent and referral vector."
     },
     {
-      tag: "MODULE 03 // CONTENT",
+      tag: "Module 03 — Content",
       title: "Programmatic Authority Clusters",
       desc: "Human-verified, data-rich comparison matrices and interactive tools built to capture high-intent buyer queries before competitors even detect the trend."
     },
     {
-      tag: "MODULE 04 // PIPELINE",
+      tag: "Module 04 — Pipeline",
       title: "Autonomous Outbound & Signal Loops",
       desc: "Connect dark-social AI mentions and anonymous account visits directly to personalized executive briefing flows and CRM pipeline triggers."
     }
@@ -104,7 +104,7 @@ var CONTACT_EMAIL = "";
             website: site,
             context: context,
             plan: plan,
-            source: "Book Your Viatorem Demo"
+            source: "viatorem.com demo request"
           })
         })
           .then(function (r) {
@@ -116,12 +116,13 @@ var CONTACT_EMAIL = "";
             status.textContent = "Sorry, that did not go through. Please try again in a moment.";
           });
       } else if (CONTACT_EMAIL) {
-        var body = email + "\n" + site + "\n" + context + "\n" + plan;
+        var body =
+          "Email: " + email + "\nWebsite: " + site + "\nContext: " + context + "\nPlan: " + plan;
         window.location.href =
           "mailto:" +
           CONTACT_EMAIL +
           "?subject=" +
-          encodeURIComponent("Book Your Viatorem Demo") +
+          encodeURIComponent("Demo request") +
           "&body=" +
           encodeURIComponent(body);
         status.textContent = "Your email app should open with the request ready to send.";
@@ -154,6 +155,9 @@ var CONTACT_EMAIL = "";
     document.getElementById("projected-visits").textContent = projectedVisits.toLocaleString();
     document.getElementById("projected-leads").textContent = qualifiedLeads.toLocaleString();
     document.getElementById("projected-pipeline").textContent = "$" + sixMonthPipeline.toLocaleString();
+
+    visitorsInput.setAttribute("aria-valuenow", String(visitors));
+    acvInput.setAttribute("aria-valuenow", String(acv));
   }
 
   function lockInForecastPlan() {
@@ -179,6 +183,7 @@ var CONTACT_EMAIL = "";
   var lockBtn = document.getElementById("lock-in-plan");
   if (lockBtn) lockBtn.addEventListener("click", lockInForecastPlan);
 
+  /* Services detail panel */
   function inspectService(idx) {
     var item = SERVICE_DETAILS[idx];
     if (!item) return;
@@ -212,6 +217,7 @@ var CONTACT_EMAIL = "";
 
   inspectService(0);
 
+  /* Pricing dossier */
   function synthesizeDossier() {
     var box = document.getElementById("dossier-summary");
     var hashEl = document.getElementById("dossier-hash");
