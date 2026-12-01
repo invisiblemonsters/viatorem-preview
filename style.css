@@ -83,22 +83,12 @@ body {
   width: min(var(--window-max), calc(100% - var(--page-margin-left) - 2rem));
   margin: 0 auto 0 var(--page-margin-left);
   min-height: calc(100vh - var(--page-margin) - var(--page-margin-bottom));
-  max-height: calc(100vh - var(--page-margin) - var(--page-margin-bottom));
   border: 1px solid var(--border);
   border-radius: 6px;
   background: var(--glass-fallback);
   overflow: hidden;
   display: flex;
   flex-direction: column;
-}
-
-.window-body {
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow-x: hidden;
-  overflow-y: auto;
-  scroll-behavior: smooth;
-  -webkit-overflow-scrolling: touch;
 }
 
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
@@ -196,15 +186,10 @@ input:focus-visible {
   padding: 0.2rem 0;
 }
 
-.menubar a:hover,
-.menubar a[aria-current="page"] {
+.menubar a:hover {
   text-decoration: underline;
   text-underline-offset: 0.35em;
   color: var(--accent);
-}
-
-.menubar a[aria-current="page"] {
-  font-weight: 600;
 }
 
 /* Content */
@@ -214,12 +199,12 @@ main {
   padding: 0 var(--pad-x);
 }
 
-#top,
+#horizon,
 #forecaster,
 #services,
 #company,
 #pricing {
-  scroll-margin-top: 0.75rem;
+  scroll-margin-top: 1.25rem;
 }
 
 .hero {
@@ -712,10 +697,6 @@ input[type="range"]::-moz-range-track {
   grid-column: 1 / -1;
 }
 
-.footer-nav {
-  margin: 0;
-}
-
 .footer-head {
   margin: 0 0 0.75rem;
 }
@@ -924,7 +905,6 @@ input[type="range"]::-moz-range-track {
     width: min(var(--window-max), calc(100% - 48px));
     margin: 0 auto;
     min-height: calc(72vh - 16px);
-    max-height: calc(72vh - 16px);
   }
 }
 
@@ -947,7 +927,6 @@ input[type="range"]::-moz-range-track {
     width: calc(100% - 20px);
     margin: 0 auto;
     min-height: calc(65vh - 12px);
-    max-height: calc(65vh - 12px);
   }
 
   .titlebar {
@@ -956,27 +935,14 @@ input[type="range"]::-moz-range-track {
 
   .menubar ul {
     justify-content: space-between;
-    align-items: stretch;
-    gap: 0 0.35rem;
-    padding: 0 var(--pad-x);
+    gap: 0.35rem 0.55rem;
+    padding: 0.6rem var(--pad-x);
     flex-wrap: wrap;
-  }
-
-  .menubar li {
-    flex: 1 1 auto;
-    display: flex;
-    justify-content: center;
   }
 
   .menubar a {
     font-size: 0.625rem;
-    letter-spacing: 0.06em;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    padding: 0.5rem 0.15rem;
-    text-align: center;
+    letter-spacing: 0.08em;
   }
 
   .hero {
@@ -1011,8 +977,7 @@ input[type="range"]::-moz-range-track {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html,
-  .window-body {
+  html {
     scroll-behavior: auto;
   }
 }
