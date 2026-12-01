@@ -200,7 +200,18 @@ var CONTACT_EMAIL = "";
     btn.addEventListener("click", function () {
       inspectService(Number(btn.getAttribute("data-inspect")));
       var box = document.getElementById("service-detail");
-      if (box) box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      var root = document.getElementById("window-body");
+      if (box && root) {
+        var boxTop = box.getBoundingClientRect().top;
+        var rootRect = root.getBoundingClientRect();
+        if (boxTop > rootRect.bottom - 80 || boxTop < rootRect.top) {
+          var top = boxTop - rootRect.top + root.scrollTop - 12;
+          root.scrollTo({
+            top: Math.max(0, top),
+            behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+          });
+        }
+      }
     });
   });
 
@@ -249,4 +260,91 @@ var CONTACT_EMAIL = "";
 
   var yearEl = document.getElementById("footer-year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  /* In-window section navigation */
+  var scrollRoot = document.getElementById("window-body");
+  var navLinks = Array.prototype.slice.call(
+    document.querySelectorAll('.menubar a[href^="#"], .footer-nav a[href^="#"]')
+  );
+
+  function reducedMotion() {
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+
+  function scrollToTarget(id) {
+    if (!scrollRoot) return;
+    var behavior = reducedMotion() ? "auto" : "smooth";
+    if (!id || id === "top") {
+      scrollRoot.scrollTo({ top: 0, behavior: behavior });
+      return;
+    }
+    var el = document.getElementById(id);
+    if (!el) return;
+    var offset = 12;
+    var top = el.getBoundingClientRect().top - scrollRoot.getBoundingClientRect().top + scrollRoot.scrollTop - offset;
+    scrollRoot.scrollTo({ top: Math.max(0, top), behavior: behavior });
+  }
+
+  function setCurrent(id) {
+    document.querySelectorAll(".menubar a[href^='#']").forEach(function (a) {
+      var match = a.getAttribute("href") === "#" + id;
+      if (match) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      var href = a.getAttribute("href") || "";
+      var id = href.slice(1);
+      if (!id) return;
+      if (!document.getElementById(id) && id !== "top") return;
+      e.preventDefault();
+      scrollToTarget(id);
+      if (history.replaceState) history.replaceState(null, "", href);
+    });
+  });
+
+  var sectionIds = ["services", "company", "pricing", "forecaster"];
+  var sections = sectionIds
+    .map(function (id) {
+      return document.getElementById(id);
+    })
+    .filter(Boolean);
+
+  if (scrollRoot && "IntersectionObserver" in window && sections.length) {
+    var ratios = {};
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          ratios[entry.target.id] = entry.intersectionRatio;
+        });
+        var best = "";
+        var bestRatio = 0;
+        sectionIds.forEach(function (id) {
+          var r = ratios[id] || 0;
+          if (r > bestRatio) {
+            bestRatio = r;
+            best = id;
+          }
+        });
+        setCurrent(bestRatio > 0 ? best : "");
+      },
+      {
+        root: scrollRoot,
+        threshold: [0, 0.15, 0.3, 0.5, 0.7, 1],
+        rootMargin: "-10% 0px -45% 0px"
+      }
+    );
+    sections.forEach(function (sec) {
+      observer.observe(sec);
+    });
+  }
+
+  if (location.hash) {
+    var initial = location.hash.slice(1);
+    requestAnimationFrame(function () {
+      scrollToTarget(initial);
+    });
+  }
 })();
